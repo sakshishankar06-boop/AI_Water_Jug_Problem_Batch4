@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Jug Problem - BFS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Water Jug Problem</h1>
+        <p class="subtitle">AI Solution Using Breadth-First Search (BFS)</p>
+
+        <div class="form-box">
+            <form action="/solve" method="POST">
+
+                <label>First Jug Capacity (Litres)</label>
+                <input type="number" name="jug1" value="4" min="1" required>
+
+                <label>Second Jug Capacity (Litres)</label>
+                <input type="number" name="jug2" value="3" min="1" required>
+
+                <label>Target Amount (Litres)</label>
+                <input type="number" name="target" value="2" min="1" required>
+
+                <button type="submit">Find Solution</button>
+            </form>
+        </div>
+
+        {% if result %}
+        <div class="result-box">
+            <h2>Solution Steps</h2>
+
+            {% for step in result %}
+            <p>
+                Step {{ loop.index0 }}:
+                Jug 1 = {{ step[0] }} L,
+                Jug 2 = {{ step[1] }} L
+            </p>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <div class="result-box">
+            <p>{{ error }}</p>
+        </div>
+        {% endif %}
+
+        <footer>
+            Developed using Python, Flask, HTML, CSS and BFS
+        </footer>
+    </div>
+
+</body>
+</html>
